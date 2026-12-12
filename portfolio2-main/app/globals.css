@@ -1,0 +1,668 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light mode */
+  --ground: #F4F5F2;
+  --paper: #090A0A;
+  --sub: #545754;
+  --line: rgba(9, 10, 10, 0.16);
+  --faint: rgba(9, 10, 10, 0.09);
+  --lime: #C1FC34;
+
+  --background: #F4F5F2;
+  --background-secondary: #EAECE7;
+  --background-deep: #E0E2DD;
+  --surface: #FFFFFF;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #EAECE7;
+  --surface-elevated: #FFFFFF;
+  --foreground: #090A0A;
+  --muted-foreground: #545754;
+  --text-muted: #6C706B;
+  --border: rgba(9, 10, 10, 0.16);
+  --border-strong: rgba(9, 10, 10, 0.30);
+  --accent: #090A0A;
+  --ring: #090A0A;
+
+  --editor: var(--font-anton), Impact, sans-serif;
+  --ui: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --code: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--ui);
+  --font-mono: var(--code);
+  --font-display: var(--editor);
+  --edge: 5.35vw;
+  --ease: cubic-bezier(0.23, 0.72, 0.22, 1);
+}
+
+.dark {
+  /* Obsidian / Director's Cut */
+  --ground: #090A0A;
+  --paper: #F4F5F2;
+  --sub: #989C95;
+  --line: rgba(244, 245, 242, 0.15);
+  --faint: rgba(244, 245, 242, 0.08);
+  --lime: #C1FC34;
+
+  --background: #090A0A;
+  --background-secondary: #101212;
+  --background-deep: #050606;
+  --surface: #0E1010;
+  --surface-primary: #101212;
+  --surface-secondary: #161818;
+  --surface-elevated: #1A1D1D;
+  --foreground: #F4F5F2;
+  --muted-foreground: #989C95;
+  --text-muted: #7C807A;
+  --border: rgba(244, 245, 242, 0.15);
+  --border-strong: rgba(244, 245, 242, 0.28);
+  --accent: #C1FC34;
+  --ring: #C1FC34;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-deep: var(--background-deep);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+  --font-display: var(--font-anton), Impact, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: #424345 #090a0a;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--paper);
+  font-family: var(--ui);
+  font-weight: 450;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--lime);
+  color: #050505;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1rem;
+  background: var(--lime);
+  color: #090a0a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-to-content:focus {
+  left: 1rem;
+}
+
+/* Layered obsidian field (dark mode) */
+.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  transform: scale(1.05);
+  background:
+    linear-gradient(
+      102deg,
+      rgba(4, 5, 5, 0.88) 0%,
+      rgba(4, 5, 5, 0.58) 33%,
+      rgba(5, 6, 7, 0.2) 57%,
+      rgba(5, 6, 7, 0) 76%
+    ),
+    radial-gradient(ellipse 44% 48% at 77% 30%, rgba(178, 240, 60, 0.11), transparent 70%),
+    radial-gradient(ellipse 52% 56% at 12% 88%, rgba(74, 120, 170, 0.17), transparent 70%),
+    radial-gradient(128% 108% at 50% 44%, transparent 44%, rgba(3, 4, 4, 0.8) 100%),
+    url("/obsidian/backdrop.jpg") center/cover no-repeat;
+  animation: obsidian-field 54s ease-in-out infinite alternate;
+}
+
+.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: url("/obsidian/grain.png");
+}
+
+/* Fixed hairline site frame */
+.dc-frame {
+  position: fixed;
+  inset: 9px;
+  border: 1px solid var(--faint);
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 30;
+}
+
+@media (max-width: 720px) {
+  .dc-frame {
+    inset: 5px;
+    border-radius: 12px;
+  }
+}
+
+@keyframes obsidian-field {
+  from {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.11) translate3d(-1.6%, 1.2%, 0);
+  }
+}
+
+.dc-wrap {
+  margin-inline: auto;
+  width: min(calc(100% - 2 * var(--edge)), 1140px);
+}
+
+.dc-mono {
+  font: 400 clamp(11px, 0.81vw, 16px) / 1.4 var(--code);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+
+/* Vertical rail */
+.dc-rail {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #9ea19d;
+  font-size: 10px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.dc-rail i {
+  display: block;
+  width: 1px;
+  height: clamp(38px, 6.5vh, 86px);
+  background: linear-gradient(rgba(255, 255, 255, 0.4), transparent);
+}
+
+@media (max-width: 1099px) {
+  .dc-rail {
+    display: none;
+  }
+}
+
+/* Header & floating glass capsule */
+.dc-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: clamp(24px, 3.3svh, 46px);
+  position: relative;
+  z-index: 20;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  font-size: clamp(14px, 1.04vw, 20px);
+}
+
+.dc-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 20px);
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.dc-logo {
+  width: clamp(42px, 3.5vw, 72px);
+  height: auto;
+  display: block;
+}
+
+.dc-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: clamp(4px, 0.5vw, 10px);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: rgba(12, 14, 14, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 767px) {
+  .dc-nav {
+    display: none;
+  }
+}
+
+html:not(.dark) .dc-nav {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.dc-nav a {
+  color: var(--sub);
+  height: 38px;
+  padding-inline: clamp(14px, 1.5vw, 28px);
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  transition: color 0.25s, background 0.25s;
+}
+
+.dc-nav a[aria-current="page"] {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+html:not(.dark) .dc-nav a[aria-current="page"] {
+  background: rgba(9, 10, 10, 0.08);
+}
+
+.dc-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  color: var(--ground);
+  padding-inline: clamp(16px, 1.4vw, 30px);
+  height: clamp(40px, 3vw, 56px);
+  border-radius: 100px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.dc-talk:hover {
+  background: var(--lime);
+  color: #090a0a;
+}
+
+/* Hero Poster */
+.dc-home {
+  min-height: calc(100dvh - 18px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: clip;
+  border-bottom: 1px solid var(--faint);
+}
+
+.dc-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 44% 58% at 73% 45%, rgba(182, 222, 59, 0.14) 0%, rgba(84, 94, 80, 0.08) 49%, transparent 90%),
+    radial-gradient(ellipse 46% 68% at 30% 20%, rgba(125, 139, 190, 0.10), transparent 75%);
+  pointer-events: none;
+}
+
+html:not(.dark) .dc-ambient {
+  opacity: 0.25;
+}
+
+.dc-hero {
+  display: grid;
+  flex: 1 0 auto;
+  position: relative;
+  grid-template-columns: 52% 48%;
+  grid-template-rows: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px 3vw;
+  padding-block: clamp(24px, 4svh, 52px);
+}
+
+.dc-intro {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 2;
+}
+
+.dc-role {
+  display: flex;
+  align-items: center;
+  color: var(--sub);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.dc-cuts {
+  display: inline-flex;
+  gap: 3px;
+  transform: skewX(-22deg);
+  margin-left: 3px;
+  margin-right: 12px;
+  height: 1em;
+}
+
+.dc-cuts i {
+  height: 100%;
+  width: 3.5px;
+  display: block;
+  background: var(--lime);
+}
+
+.dc-role-headline {
+  font-family: var(--editor);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-size: clamp(44px, 5.4vw, 84px);
+  line-height: 0.96;
+  margin-top: 18px;
+}
+
+.dc-role-headline .outline-line {
+  display: block;
+  -webkit-text-stroke-width: 0.032em;
+  -webkit-text-stroke-color: var(--paper);
+  color: transparent;
+}
+
+.dc-role-headline .solid-line {
+  display: inline-flex;
+  align-items: flex-end;
+  color: var(--paper);
+}
+
+.dc-role-headline .lime-square {
+  width: 0.17em;
+  height: 0.17em;
+  display: inline-block;
+  background: var(--lime);
+  margin-left: 0.06em;
+  margin-bottom: 0.08em;
+}
+
+.dc-deck-copy {
+  margin-top: 16px;
+  max-width: 40ch;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.5;
+  color: var(--sub);
+}
+
+.dc-cta {
+  grid-area: 3 / 1;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.dc-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--lime);
+  color: #0d1103;
+  white-space: nowrap;
+  gap: 10px;
+  font-weight: 660;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  padding-inline: 22px;
+  height: 46px;
+  border-radius: 100px;
+  transition: background 0.22s, transform 0.3s var(--ease);
+}
+
+.dc-pill:hover {
+  background: #d6ff6b;
+  transform: translateY(-2px);
+}
+
+.dc-pill .dur {
+  font-family: var(--code);
+  font-size: 11px;
+  padding-left: 12px;
+  margin-left: 2px;
+  border-left: 1px solid rgba(14, 17, 5, 0.35);
+}
+
+/* Right column glass card sculpture */
+.dc-exhibit {
+  grid-area: 1 / 2 / 4 / 3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dc-sculpture-card {
+  position: relative;
+  width: min(100%, 420px, 50svh);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: rgba(11, 13, 13, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.dc-chrome {
+  position: absolute;
+  inset: 0;
+  animation: dc-rock 12s ease-in-out infinite alternate;
+  transform-origin: 51% 51%;
+}
+
+@keyframes dc-rock {
+  from {
+    transform: translateY(-0.7%) rotate(-3.5deg) scale(0.984);
+  }
+  to {
+    transform: translateY(1.1%) rotate(4.4deg) scale(1.025);
+  }
+}
+
+.dc-seal {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  width: clamp(68px, 6.2vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.32);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #cdcfcc;
+  animation: dc-spin 30s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes dc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Docked glass scrubber console */
+.dc-deck {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 38px);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: rgba(11, 13, 13, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.38);
+  padding-inline: clamp(14px, 1.5vw, 28px);
+  padding-block: clamp(14px, 2.2svh, 28px);
+  z-index: 4;
+}
+
+html:not(.dark) .dc-deck {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.dc-ticks {
+  position: relative;
+  height: 7px;
+  margin-bottom: 6px;
+  background:
+    repeating-linear-gradient(90deg, rgba(193, 197, 191, 0.44) 0 1px, transparent 1px calc(100% / 24)),
+    repeating-linear-gradient(90deg, rgba(197, 200, 194, 0.35) 0 1px, transparent 1px calc(100% / 120)) left bottom / 100% 45% no-repeat;
+}
+
+.dc-strip {
+  width: 100%;
+  height: clamp(32px, min(3.4vw, 5.2svh), 58px);
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  border-radius: 3px;
+}
+
+.dc-cell {
+  display: block;
+  min-width: 0;
+  height: 100%;
+  background-image: url("/obsidian/filmstrip.webp");
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  border-radius: 2px;
+  filter: brightness(0.74) saturate(0.86);
+  transition: filter 0.2s;
+}
+
+.dc-cell.active {
+  filter: none;
+  box-shadow: inset 0 0 0 1px rgba(193, 252, 52, 0.6);
+}
+
+.dc-head {
+  position: absolute;
+  top: 0;
+  height: calc(100% + 4px);
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--lime);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dc-head::before {
+  content: "";
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0% 62%);
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 10px;
+  height: 12px;
+  transform: translateX(-50%);
+}
+
+/* About Ghost Word */
+.dc-bio-ghost {
+  position: relative;
+  z-index: 0;
+}
+
+.dc-bio-ghost::before {
+  content: "ABOUT";
+  position: absolute;
+  left: -0.02em;
+  top: -0.22em;
+  font: 400 clamp(64px, 8vw, 120px) / 1 var(--editor);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 1.5px rgba(193, 252, 52, 0.72);
+  color: rgba(193, 252, 52, 0.22);
+  z-index: -1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .dc-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    padding-block: 24px 20px;
+  }
+  .dc-intro {
+    grid-area: 1 / 1;
+  }
+  .dc-exhibit {
+    grid-area: 2 / 1;
+    justify-content: center;
+  }
+  .dc-cta {
+    grid-area: 3 / 1;
+  }
+  .dc-sculpture-card {
+    width: min(76vw, 310px);
+  }
+  .dc-seal {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
