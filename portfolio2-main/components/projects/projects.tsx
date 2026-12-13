@@ -70,7 +70,7 @@ function ProjectGridCard({
           observer.disconnect();
         }
       },
-      { rootMargin: "240px 0px" }
+      { rootMargin: "600px 0px" }
     );
 
     observer.observe(el);
