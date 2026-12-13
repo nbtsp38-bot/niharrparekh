@@ -25,7 +25,7 @@ export function ContactCard(): ReactNode {
   };
 
   return (
-    <footer className="dc-wrap pb-10 pt-8 sm:pb-14">
+    <footer id="contact" className="dc-wrap scroll-mt-8 pb-10 pt-8 sm:pb-14">
       {/* Rounded Contact Panel */}
       <div className="rounded-2xl border border-border bg-surface-primary/80 p-6 backdrop-blur-md sm:p-9 lg:p-11">
         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -1,12 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Check, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-
-const EMAIL = "niharparekh14@gmail.com";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -33,18 +31,7 @@ export function Nav({
   const mounted = useIsMounted();
   const { setTheme, resolvedTheme } = useTheme();
   const isDark = mounted && resolvedTheme === "dark";
-  const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleContact = async (): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
 
   return (
     <header className="dc-wrap dc-top-line">
@@ -117,19 +104,13 @@ export function Nav({
           )}
         </button>
 
-        <button
-          type="button"
-          onClick={handleContact}
-          aria-label={copied ? `Copied ${EMAIL}` : `Copy ${EMAIL}`}
-          className="focus-ring dc-talk cursor-pointer text-xs sm:text-sm"
+        <a
+          href="#contact"
+          className="focus-ring dc-talk text-xs sm:text-sm"
         >
-          <span>{copied ? "Copied" : "Contact"}</span>
-          {copied ? (
-            <Check className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
+          <span>Contact</span>
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </a>
 
         <button
           type="button"

@@ -76,6 +76,58 @@ function ProjectGridCard({
     return () => observer.disconnect();
   }, []);
 
+  // On mobile/touch, auto-play the video in view and pause when scrolled away
+  useEffect(() => {
+    const el = cardRef.current;
+    if (
+      !el ||
+      typeof window === "undefined" ||
+      !window.matchMedia("(pointer: coarse)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
+      return;
+    }
+
+    const mobileObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        const v = videoRef.current;
+        if (!entry || !v) return;
+
+        if (entry.isIntersecting) {
+          if (activePreviewVideo && activePreviewVideo !== v && !activePreviewVideo.paused) {
+            activePreviewVideo.pause();
+          }
+          activePreviewVideo = v;
+          v.muted = !audioUnlocked;
+          v.volume = 1;
+          v.play()
+            .then(() => {
+              setPreviewMuted(v.muted);
+              setPreviewing(true);
+            })
+            .catch(() => {
+              v.muted = true;
+              setPreviewMuted(true);
+              v.play()
+                .then(() => setPreviewing(true))
+                .catch(() => {});
+            });
+        } else if (!v.paused) {
+          v.pause();
+          if (activePreviewVideo === v) {
+            activePreviewVideo = null;
+          }
+          setPreviewing(false);
+        }
+      },
+      { threshold: 0.6 }
+    );
+
+    mobileObserver.observe(el);
+    return () => mobileObserver.disconnect();
+  }, []);
+
   const startPreview = async () => {
     if (
       typeof window !== "undefined" &&
