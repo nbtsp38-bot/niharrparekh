@@ -42,10 +42,3 @@ next-env.d.ts
 
 # reference assets and code
 /docs
-
-# videos exceeding GitHub 100 MB file limit (kept locally, excluded from git)
-/public/videos/M_A_1.mp4
-/public/videos/M_A_8.mp4
-/public/videos/O_S_2.mp4
-/public/videos/O_S_6.mp4
-/public/videos/O_S_7.mp4
