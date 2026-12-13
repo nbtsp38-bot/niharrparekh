@@ -38,9 +38,11 @@ export function VideoModal({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(true);
 
   useEffect(() => {
     if (!project) return;
+    setIsBuffering(true);
     openerRef.current = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
 
@@ -138,10 +140,21 @@ export function VideoModal({
           <div
             className={
               project.aspect === "9/16"
-                ? "aspect-[9/16] max-h-[62dvh] w-auto overflow-hidden"
-                : "aspect-video max-h-[65dvh] w-full overflow-hidden"
+                ? "relative aspect-[9/16] max-h-[62dvh] w-auto overflow-hidden"
+                : "relative aspect-video max-h-[65dvh] w-full overflow-hidden"
             }
           >
+            {isBuffering && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-black/75 backdrop-blur-sm"
+              >
+                <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-[#C1FC34]" />
+                <span className="font-mono text-[11px] uppercase tracking-widest text-white/70">
+                  Loading video
+                </span>
+              </div>
+            )}
             <video
               key={project.id}
               ref={videoRef}
@@ -152,6 +165,10 @@ export function VideoModal({
               onLoadedMetadata={(e) => {
                 setDuration(e.currentTarget.duration || 0);
               }}
+              onLoadedData={() => setIsBuffering(false)}
+              onCanPlay={() => setIsBuffering(false)}
+              onWaiting={() => setIsBuffering(true)}
+              onPlaying={() => setIsBuffering(false)}
               onTimeUpdate={(e) => {
                 setCurrentTime(e.currentTarget.currentTime || 0);
               }}

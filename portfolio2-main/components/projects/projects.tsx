@@ -51,6 +51,7 @@ function ProjectGridCard({
   const [inView, setInView] = useState(false);
   const [previewing, setPreviewing] = useState(false);
   const [previewMuted, setPreviewMuted] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
 
   useEffect(() => {
     ensureAudioUnlockListener();
@@ -197,7 +198,18 @@ function ProjectGridCard({
         aria-label={`Open ${project.title}`}
         className="focus-ring group block w-full cursor-pointer text-left"
       >
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-black">
+        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-[#0e0f10]">
+          {!videoReady && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-b from-white/[0.04] via-white/[0.02] to-black/70 pb-5 animate-pulse"
+            >
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/20 border-t-[#C1FC34]" />
+              <span className="font-mono text-[10px] uppercase tracking-widest text-white/50">
+                Loading video
+              </span>
+            </div>
+          )}
           <video
             ref={videoRef}
             src={inView ? project.video : undefined}
@@ -209,9 +221,13 @@ function ProjectGridCard({
                 e.currentTarget.currentTime = 0.5;
               }
             }}
+            onLoadedData={() => setVideoReady(true)}
+            onCanPlay={() => setVideoReady(true)}
             onVolumeChange={(e) => setPreviewMuted(e.currentTarget.muted)}
             aria-hidden="true"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className={`h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.03] ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
           />
 
           {/* Centered circular play/preview pill */}
