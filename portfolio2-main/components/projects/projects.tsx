@@ -10,11 +10,11 @@ import {
 } from "./project-data";
 import { VideoModal } from "./video-modal";
 
-const ALL_PREVIEW_CATEGORIES: readonly ProjectCategory[] = [
-  "motion",
-  "talking-head",
-  "promo",
-  "documentary",
+const ALL_PREVIEW_IDS: readonly string[] = [
+  "motion-07",
+  "short-01",
+  "promo-01",
+  "short-03",
 ];
 
 let audioUnlocked = false;
@@ -148,10 +148,15 @@ function ProjectGridCard({
         <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-black">
           <video
             ref={videoRef}
-            src={inView ? `${project.video}#t=0.6` : undefined}
+            src={inView ? project.video : undefined}
             preload={inView ? "metadata" : "none"}
             loop
             playsInline
+            onLoadedMetadata={(e) => {
+              if (e.currentTarget.currentTime === 0) {
+                e.currentTarget.currentTime = 0.5;
+              }
+            }}
             onVolumeChange={(e) => setPreviewMuted(e.currentTarget.muted)}
             aria-hidden="true"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -209,8 +214,8 @@ export function Projects(): ReactNode {
 
   const filtered =
     filter === "all"
-      ? ALL_PREVIEW_CATEGORIES.map((cat) =>
-          PROJECTS.find((p) => p.category === cat)
+      ? ALL_PREVIEW_IDS.map((id) =>
+          PROJECTS.find((p) => p.id === id)
         ).filter((p): p is Project => p !== undefined)
       : PROJECTS.filter((p) => p.category === filter);
 

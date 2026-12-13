@@ -49,7 +49,7 @@ export default function RootLayout({
         className={`${dmSans.variable} ${ibmPlexMono.variable} ${anton.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
         <Providers>
-          <div className="dc-frame" aria-hidden="true" />
+          <div className="dc-frame" aria-hidden="true" suppressHydrationWarning />
           <SkipToContent />
           {children}
         </Providers>

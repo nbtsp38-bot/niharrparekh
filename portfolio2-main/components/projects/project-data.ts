@@ -145,7 +145,7 @@ export const PROJECTS: readonly Project[] = [
     description:
       "Ad cut structured around fast pacing, call-to-action overlays, and high-impact hooks.",
     meta: "Promo Ad · 2026",
-    video: "/videos/O_S_1n.mp4",
+    video: "/videos/O_S_1.mp4",
     aspect: "9/16",
   },
   {
