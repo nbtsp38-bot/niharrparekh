@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/layout/providers";
 import { SkipToContent } from "@/components/layout/skip-to-content";
 import { baseMetadata } from "@/lib/metadata";
@@ -53,6 +54,7 @@ export default function RootLayout({
           <SkipToContent />
           {children}
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
