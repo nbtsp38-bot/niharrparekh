@@ -400,6 +400,13 @@ html:not(.dark) .dc-ambient {
   margin-top: 18px;
 }
 
+@media (max-width: 640px) {
+  .dc-role-headline {
+    font-size: clamp(26px, 8.2vw, 40px);
+    max-width: 100%;
+  }
+}
+
 .dc-role-headline .outline-line {
   display: block;
   -webkit-text-stroke-width: 0.032em;
