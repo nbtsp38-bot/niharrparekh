@@ -404,7 +404,8 @@ html:not(.dark) .dc-ambient {
   display: block;
   -webkit-text-stroke-width: 0.032em;
   -webkit-text-stroke-color: var(--paper);
-  color: transparent;
+  color: var(--bg, #070708);
+  paint-order: stroke fill;
 }
 
 .dc-role-headline .solid-line {
